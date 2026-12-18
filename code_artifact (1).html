@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>走一條沒被定義的路｜地科人的職涯求生筆記</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* 極簡學術黑白灰字體與基礎設定 */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: #FFFFFF;
+      color: #111111;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+    /* 自訂黑白滑桿樣式 */
+    input[type="range"].bw-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      background: #E4E4E7;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"].bw-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      background: #111111;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 1px #111111;
+    }
+    input[type="range"].bw-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      background: #111111;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 1px #111111;
+    }
+    /* 隱藏捲動條但保留捲動能力 */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-white text-[#111111] selection:bg-[#111111] selection:text-white">
+
+  <!-- 頂部固定導覽列 -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-[#E4E4E7]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+      <a href="#top" class="font-mono-num text-xs sm:text-sm font-semibold tracking-wider uppercase flex items-center gap-2">
+        <span class="w-2 h-2 bg-[#111111] inline-block"></span>
+        <span>OFF THE MAP</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-neutral-600">
+        <a href="#track" class="hover:text-[#111111] transition-colors"><span class="font-mono-num mr-1">01</span>軌跡</a>
+        <a href="#position" class="hover:text-[#111111] transition-colors"><span class="font-mono-num mr-1">02</span>定位</a>
+        <a href="#navigation" class="hover:text-[#111111] transition-colors"><span class="font-mono-num mr-1">03</span>導航</a>
+        <a href="#trace" class="hover:text-[#111111] transition-colors"><span class="font-mono-num mr-1">04</span>留痕</a>
+        <a href="#reflections" class="hover:text-[#111111] transition-colors">心得與反思</a>
+      </nav>
+      <span class="md:hidden font-mono-num text-xs text-neutral-500">2026.11.25</span>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6">
+
+    <!-- 1. 主視覺 (Hero) 與講者履歷足跡 -->
+    <section class="py-16 sm:py-24 border-b border-[#E4E4E7]">
+      <div class="space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#F4F4F5] border border-[#E4E4E7] text-xs font-mono-num text-neutral-700">
+          <span>2026.11.25</span>
+          <span class="text-neutral-400">·</span>
+          <span>地球物理通論專題演講</span>
+        </div>
+
+        <div class="space-y-3">
+          <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-[#111111] leading-tight">
+            走一條沒被定義的路
+          </h1>
+          <p class="text-lg sm:text-2xl text-neutral-600 font-normal">
+            地科人的職涯求生筆記與跨界冒險
+          </p>
+        </div>
+
+        <!-- 核心引言 -->
+        <blockquote class="border-l-2 border-[#111111] pl-4 sm:pl-6 py-1 my-8 max-w-2xl">
+          <p class="text-base sm:text-lg font-medium text-[#111111] leading-relaxed">
+            「雖然一路走來很不地科，但我的每一步都跟過去息息相關。」
+          </p>
+        </blockquote>
+
+        <!-- 講者簡介卡片 -->
+        <div class="bg-[#F4F4F5] border border-[#E4E4E7] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-baseline gap-3">
+              <h2 class="text-xl font-bold">王禹翔</h2>
+              <span class="text-xs font-mono-num text-neutral-500">SPEAKER</span>
+            </div>
+            <p class="text-sm text-neutral-700">畢業於中正大學地球與環境科學系｜形容自己是一個「什麼都碰一點」的地科人</p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-mono-num">
+            <span class="px-2.5 py-1 bg-white border border-[#E4E4E7]">#路徑優化</span>
+            <span class="px-2.5 py-1 bg-white border border-[#E4E4E7]">#空間資訊</span>
+            <span class="px-2.5 py-1 bg-white border border-[#E4E4E7]">#數據治理</span>
+            <span class="px-2.5 py-1 bg-white border border-[#E4E4E7]">#行為分析</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 履歷足跡時間軸（由近至遠） -->
+      <div class="mt-14">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-xs font-mono-num uppercase tracking-widest text-neutral-500">Career Timeline · 由近至遠</h3>
+          <span class="text-xs text-neutral-400">5 個跨界站點</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+          <div class="border border-[#111111] bg-[#111111] text-white p-4 flex flex-col justify-between min-h-[120px]">
+            <span class="font-mono-num text-[11px] text-neutral-400">STEP 05 · 現職/近期</span>
+            <div class="mt-3">
+              <div class="font-semibold text-sm">永聯物流開發 ALP</div>
+              <div class="text-xs text-neutral-300 mt-1">資料科學家／專案副理</div>
+            </div>
+          </div>
+          <div class="border border-[#E4E4E7] bg-[#F4F4F5] p-4 flex flex-col justify-between min-h-[120px]">
+            <span class="font-mono-num text-[11px] text-neutral-500">STEP 04</span>
+            <div class="mt-3">
+              <div class="font-semibold text-sm">和雲行動服務 iRent</div>
+              <div class="text-xs text-neutral-600 mt-1">大數據工程師／分析師</div>
+            </div>
+          </div>
+          <div class="border border-[#E4E4E7] bg-[#F4F4F5] p-4 flex flex-col justify-between min-h-[120px]">
+            <span class="font-mono-num text-[11px] text-neutral-500">STEP 03</span>
+            <div class="mt-3">
+              <div class="font-semibold text-sm">興創知能</div>
+              <div class="text-xs text-neutral-600 mt-1">課長／專案經理</div>
+            </div>
+          </div>
+          <div class="border border-[#E4E4E7] bg-[#F4F4F5] p-4 flex flex-col justify-between min-h-[120px]">
+            <span class="font-mono-num text-[11px] text-neutral-500">STEP 02</span>
+            <div class="mt-3">
+              <div class="font-semibold text-sm">中央氣象署地震測報中心</div>
+              <div class="text-xs text-neutral-600 mt-1">助理研究員</div>
+            </div>
+          </div>
+          <div class="border border-[#E4E4E7] bg-white p-4 flex flex-col justify-between min-h-[120px]">
+            <span class="font-mono-num text-[11px] text-neutral-500">STEP 01 · 起點</span>
+            <div class="mt-3">
+              <div class="font-semibold text-sm">中正地環系／中央太遙中心</div>
+              <div class="text-xs text-neutral-600 mt-1">學術研究階段</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 01 軌跡 / TRACK -->
+    <section id="track" class="py-16 sm:py-24 border-b border-[#E4E4E7] scroll-mt-14">
+      <div class="mb-10">
+        <div class="font-mono-num text-xs text-neutral-500 tracking-widest uppercase mb-2">01 / TRACK</div>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">一條軌跡，三個航點</h2>
+        <p class="text-sm sm:text-base text-neutral-600 mt-2">不同場域用到的技術高度相似，但面對的目標與價值期待截然不同。</p>
+      </div>
+
+      <!-- 三階段互動頁籤 -->
+      <div class="mb-10">
+        <div class="flex flex-wrap gap-2 border-b border-[#E4E4E7] pb-3 mb-6" role="tablist">
+          <button type="button" data-track="academic" class="track-tab px-4 py-2 text-xs sm:text-sm font-medium border border-[#111111] bg-[#111111] text-white transition-colors">
+            學術研究期
+          </button>
+          <button type="button" data-track="gov" class="track-tab px-4 py-2 text-xs sm:text-sm font-medium border border-[#E4E4E7] bg-[#F4F4F5] text-[#111111] hover:border-[#111111] transition-colors">
+            政府專案期
+          </button>
+          <button type="button" data-track="biz" class="track-tab px-4 py-2 text-xs sm:text-sm font-medium border border-[#E4E4E7] bg-[#F4F4F5] text-[#111111] hover:border-[#111111] transition-colors">
+            商業應用期
+          </button>
+        </div>
+
+        <div id="track-panel" class="border border-[#E4E4E7] bg-[#F4F4F5] p-6 sm:p-8">
+          <!-- 由 JS 動態填入 -->
+        </div>
+      </div>
+
+      <!-- 不變的底層技術卡片 -->
+      <div class="mb-12">
+        <h3 class="text-sm font-semibold mb-4 flex items-center gap-2">
+          <span>不變的底層技術</span>
+          <span class="text-xs font-normal text-neutral-500">— 跨領域不是否定過去，而是帶著既有的專業，換個戰場解決問題。</span>
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="border border-[#E4E4E7] bg-white p-5">
+            <div class="font-mono-num text-xs text-neutral-500 mb-1">01</div>
+            <div class="text-lg font-bold">GPS 全球定位</div>
+            <p class="text-xs text-neutral-600 mt-2 leading-relaxed">高精度座標取得、地表變形監測、移動軌跡追蹤與車輛／物流節點定位。</p>
+          </div>
+          <div class="border border-[#E4E4E7] bg-white p-5">
+            <div class="font-mono-num text-xs text-neutral-500 mb-1">02</div>
+            <div class="text-lg font-bold">GIS 地理資訊系統</div>
+            <p class="text-xs text-neutral-600 mt-2 leading-relaxed">空間圖層疊合、區域分析、路網與路徑優化、環境與商業選址決策。</p>
+          </div>
+          <div class="border border-[#E4E4E7] bg-white p-5">
+            <div class="font-mono-num text-xs text-neutral-500 mb-1">03</div>
+            <div class="text-lg font-bold">RS 遙測技術</div>
+            <p class="text-xs text-neutral-600 mt-2 leading-relaxed">大尺度地表影像觀測、時序變化偵測、從原始訊號萃取出空間特徵。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 資料流程分工比較 -->
+      <div class="border border-[#E4E4E7] bg-white p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <h3 class="text-sm font-semibold">資料流程分工比較</h3>
+          <span class="font-mono-num text-xs text-neutral-500">ACADEMIC vs COMMERCIAL</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 mb-6 text-center">
+          <div class="bg-[#F4F4F5] border border-[#E4E4E7] py-2.5 px-2 text-xs font-medium">1. 取得資料</div>
+          <div class="bg-[#F4F4F5] border border-[#E4E4E7] py-2.5 px-2 text-xs font-medium">2. 資料前處理</div>
+          <div class="bg-[#F4F4F5] border border-[#E4E4E7] py-2.5 px-2 text-xs font-medium">3. 模型訓練</div>
+          <div class="bg-[#F4F4F5] border border-[#E4E4E7] py-2.5 px-2 text-xs font-medium">4. 模型評估</div>
+          <div class="bg-[#F4F4F5] border border-[#E4E4E7] py-2.5 px-2 text-xs font-medium">5. 決策應用</div>
+        </div>
+        <div class="space-y-4 text-xs">
+          <div>
+            <div class="flex justify-between mb-1.5 font-medium">
+              <span>學術研究期（一人多工，從頭做到尾）</span>
+              <span class="font-mono-num text-neutral-500">100% 獨立涵蓋</span>
+            </div>
+            <div class="w-full h-7 bg-[#111111] text-white flex items-center justify-center font-mono-num tracking-wide">
+              研究生 / 助理研究員
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1.5 font-medium">
+              <span>商業應用期（精細分工，各司其職）</span>
+              <span class="font-mono-num text-neutral-500">5 個專業角色協作</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-1">
+              <div class="h-7 bg-[#F4F4F5] border border-[#111111] flex items-center justify-center">資料工程師</div>
+              <div class="h-7 bg-[#F4F4F5] border border-[#111111] flex items-center justify-center">資料分析師</div>
+              <div class="h-7 bg-[#F4F4F5] border border-[#111111] flex items-center justify-center">資料科學家</div>
+              <div class="h-7 bg-[#F4F4F5] border border-[#111111] flex items-center justify-center">ML 工程師</div>
+              <div class="h-7 bg-[#F4F4F5] border border-[#111111] flex items-center justify-center col-span-2 sm:col-span-1">PM / 業務決策</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 02 定位 / POSITION -->
+    <section id="position" class="py-16 sm:py-24 border-b border-[#E4E4E7] scroll-mt-14">
+      <div class="mb-10">
+        <div class="font-mono-num text-xs text-neutral-500 tracking-widest uppercase mb-2">02 / POSITION</div>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">多維度時空資料專家</h2>
+        <p class="text-sm sm:text-base text-neutral-600 mt-2">把修過的課勾選出來，你會發現自己早已具備跨越不同領域的共通底氣。</p>
+      </div>
+
+      <!-- 互動式修課地圖 (19 門) -->
+      <div class="border border-[#E4E4E7] bg-[#F4F4F5] p-6 mb-10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E4E4E7] mb-5">
+          <div>
+            <h3 class="text-sm font-bold">互動式修課地圖（點擊勾選你修過或感興趣的課程）</h3>
+            <p class="text-xs text-neutral-600 mt-0.5">涵蓋地球科學、共同核心、生命科學三大領域共 19 門課程</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="font-mono-num text-sm bg-white border border-[#111111] px-3 py-1">
+              已選 <strong id="course-count">0</strong> / 19
+            </span>
+            <button type="button" id="course-reset" class="text-xs underline text-neutral-600 hover:text-[#111111]">重置</button>
+          </div>
+        </div>
+
+        <div id="course-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- 由 JS 生成 3 類 19 門課程 -->
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-[#E4E4E7] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2 text-xs sm:text-sm font-medium">
+            <span class="px-2 py-0.5 bg-[#111111] text-white font-mono-num text-[11px]">共通能力</span>
+            <span>實地觀測 → 資料處理 → 數據分析</span>
+          </div>
+          <p class="text-xs text-neutral-600">將實體世界的物理規律翻譯成「時間 × 空間」資料，是地科人相較純軟體工程師的最大優勢。</p>
+        </div>
+      </div>
+
+      <!-- 跨產業關鍵字篩選器 -->
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-sm font-bold">跨產業關鍵字篩選器</h3>
+            <p class="text-xs text-neutral-600 mt-0.5">地科與時空背景可以走進的產業遠比想像中更多</p>
+          </div>
+        </div>
+
+        <div id="industry-filters" class="flex flex-wrap gap-2 mb-5">
+          <!-- 由 JS 填入分類按鈕 -->
+        </div>
+
+        <div id="industry-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- 由 JS 填入篩選結果 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 03 導航 / NAVIGATION -->
+    <section id="navigation" class="py-16 sm:py-24 border-b border-[#E4E4E7] scroll-mt-14">
+      <div class="mb-10">
+        <div class="font-mono-num text-xs text-neutral-500 tracking-widest uppercase mb-2">03 / NAVIGATION</div>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">AI 來了，是明燈還是迷霧？</h2>
+        <p class="text-sm sm:text-base text-neutral-600 mt-2">AI 加速了產出速度，但也模糊了職能界線——速度不等於品質，判斷力才是關鍵。</p>
+      </div>
+
+      <!-- 角色模糊化對照 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
+        <div class="border border-[#E4E4E7] bg-white p-6">
+          <div class="font-mono-num text-xs text-neutral-500 mb-2">PAST · 過去</div>
+          <h3 class="text-lg font-bold mb-2">一個角色，一種職能</h3>
+          <p class="text-sm text-neutral-600 leading-relaxed mb-4">
+            完整的專案流程（提案發想、議題研究、建立知識庫、程式開發、品質審查）高度仰賴不同專業人員分工接力。
+          </p>
+          <div class="flex flex-wrap gap-2 text-xs font-mono-num">
+            <span class="px-2.5 py-1 bg-[#F4F4F5] border border-[#E4E4E7]">企劃</span>
+            <span class="px-2.5 py-1 bg-[#F4F4F5] border border-[#E4E4E7]">研究員</span>
+            <span class="px-2.5 py-1 bg-[#F4F4F5] border border-[#E4E4E7]">工程師</span>
+            <span class="px-2.5 py-1 bg-[#F4F4F5] border border-[#E4E4E7]">設計師</span>
+          </div>
+        </div>
+
+        <div class="border border-[#111111] bg-[#111111] text-white p-6">
+          <div class="font-mono-num text-xs text-neutral-400 mb-2">NOW · 現在</div>
+          <h3 class="text-lg font-bold mb-2">一個人 ＋ AI 工具箱</h3>
+          <p class="text-sm text-neutral-300 leading-relaxed mb-4">
+            透過 AI 與數位工具，一個人就能跨越職能邊界完成多個環節，成為自己專案的總指揮與品質把關者。
+          </p>
+          <div class="flex flex-wrap gap-1.5 text-xs font-mono-num">
+            <span class="px-2 py-1 border border-neutral-600">ChatGPT</span>
+            <span class="px-2 py-1 border border-neutral-600">Gemini</span>
+            <span class="px-2 py-1 border border-neutral-600">Claude</span>
+            <span class="px-2 py-1 border border-neutral-600">Notion</span>
+            <span class="px-2 py-1 border border-neutral-600">Figma</span>
+            <span class="px-2 py-1 border border-neutral-600">Gamma</span>
+            <span class="px-2 py-1 border border-neutral-600">Canva</span>
+            <span class="px-2 py-1 border border-neutral-600">Claude Code</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 實戰推演互動案例 -->
+      <div class="border border-[#E4E4E7] bg-[#F4F4F5] p-6 mb-10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <div class="font-mono-num text-xs text-neutral-500">CASE STUDY · 實戰推演</div>
+            <h3 class="text-base sm:text-lg font-bold mt-1">「6 筆店鋪地址轉經緯度，地圖上卻只有 5 個位置」</h3>
+          </div>
+          <button type="button" id="check-map-btn" class="px-4 py-2 bg-[#111111] text-white text-xs font-medium hover:bg-neutral-800 transition-colors shrink-0">
+            點擊檢查異常原因
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          <!-- 簡易互動 SVG 地圖 -->
+          <div class="bg-white border border-[#E4E4E7] p-4">
+            <svg viewBox="0 0 360 200" class="w-full h-auto block" role="img" aria-label="6筆地址對應5個地圖點位示意圖">
+              <!-- 背景格線 -->
+              <g stroke="#E4E4E7" stroke-width="1">
+                <line x1="0" y1="50" x2="360" y2="50" />
+                <line x1="0" y1="100" x2="360" y2="100" />
+                <line x1="0" y1="150" x2="360" y2="150" />
+                <line x1="90" y1="0" x2="90" y2="200" />
+                <line x1="180" y1="0" x2="180" y2="200" />
+                <line x1="270" y1="0" x2="270" y2="200" />
+              </g>
+              <!-- 簡易道路線 -->
+              <path d="M20,160 Q140,120 340,40" fill="none" stroke="#D4D4D8" stroke-width="2" stroke-dasharray="4 4" />
+              <!-- 5 個點位 -->
+              <g font-family="ui-monospace, monospace" font-size="10" fill="#111111">
+                <circle cx="65" cy="70" r="6" fill="#111111" />
+                <text x="76" y="74">P1 · A店</text>
+
+                <circle cx="135" cy="145" r="6" fill="#111111" />
+                <text x="146" y="149">P2 · B店</text>
+
+                <circle id="overlap-ring" cx="215" cy="85" r="14" fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="3 2" opacity="0" />
+                <circle cx="215" cy="85" r="6" fill="#111111" />
+                <text id="overlap-label" x="226" y="89">P3 · C店</text>
+
+                <circle cx="275" cy="150" r="6" fill="#111111" />
+                <text x="286" y="154">P4 · D店</text>
+
+                <circle cx="300" cy="48" r="6" fill="#111111" />
+                <text x="242" y="42">P5 · E店</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="space-y-4">
+            <div class="bg-white border border-[#E4E4E7] p-4 text-sm space-y-2">
+              <div class="font-mono-num text-xs text-neutral-500">原始資料筆數：6 筆 &nbsp;|&nbsp; 地圖顯示點位：5 個</div>
+              <p id="map-feedback" class="text-neutral-600 text-xs sm:text-sm leading-relaxed">
+                程式執行沒有報錯，地圖也成功繪製出來了。請點擊上方「點擊檢查異常原因」，驗證產出結果是否真的正確。
+              </p>
+            </div>
+            <div class="bg-[#111111] text-white p-4 text-center font-mono-num text-xs sm:text-sm tracking-wide">
+              東西能跑 &ne; 產出合理 &ne; 結果正確
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI 只是放大器滑桿 -->
+      <div class="border border-[#E4E4E7] bg-white p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="text-base font-bold">AI 只是放大器</h3>
+            <p class="text-xs text-neutral-600 mt-0.5">拖曳滑桿調整 AI 放大倍率，觀察不同基礎下的結果差距</p>
+          </div>
+          <div class="flex items-center gap-3 w-full sm:w-64">
+            <span class="font-mono-num text-xs text-neutral-500">1×</span>
+            <input id="ai-slider" type="range" min="1" max="5" step="1" value="3" class="bw-slider flex-1" aria-label="AI 放大倍率">
+            <span class="font-mono-num text-xs font-bold w-8 text-right" id="ai-multiplier-label">3×</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="border border-[#E4E4E7] bg-[#F4F4F5] p-4 space-y-3">
+            <div class="flex justify-between text-xs font-medium">
+              <span>破碎歷程 × AI ＝ 放大盲點</span>
+              <span class="font-mono-num" id="blindspot-val">風險 60%</span>
+            </div>
+            <div class="w-full h-3 bg-white border border-[#E4E4E7]">
+              <div id="blindspot-bar" class="h-full bg-neutral-400 transition-all duration-200" style="width: 60%;"></div>
+            </div>
+            <p class="text-xs text-neutral-600">缺乏領域知識與空間常識時，越快產出反而越容易把錯誤包裝成看起來很專業的答案。</p>
+          </div>
+
+          <div class="border border-[#111111] bg-white p-4 space-y-3">
+            <div class="flex justify-between text-xs font-medium">
+              <span>堅厚基礎 × AI ＝ 提升效率</span>
+              <span class="font-mono-num" id="efficiency-val">效能 60%</span>
+            </div>
+            <div class="w-full h-3 bg-[#F4F4F5] border border-[#E4E4E7]">
+              <div id="efficiency-bar" class="h-full bg-[#111111] transition-all duration-200" style="width: 60%;"></div>
+            </div>
+            <p class="text-xs text-neutral-600">懂得物理規律、資料特性與驗證邏輯，才能駕馭 AI 加速探索與決策品質。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 04 留痕 / TRACE -->
+    <section id="trace" class="py-16 sm:py-24 border-b border-[#E4E4E7] scroll-mt-14">
+      <div class="mb-10">
+        <div class="font-mono-num text-xs text-neutral-500 tracking-widest uppercase mb-2">04 / TRACE</div>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">自己，就是最好的引路人</h2>
+        <p class="text-sm sm:text-base text-neutral-600 mt-2">面對資訊焦慮（Infobesity），與其被動焦慮，不如主動消化並留下痕跡。</p>
+      </div>
+
+      <!-- 資訊焦慮對策 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+        <div class="border border-[#E4E4E7] bg-[#F4F4F5] p-6">
+          <div class="font-mono-num text-xs text-neutral-500 mb-2">STRATEGY 01</div>
+          <h3 class="text-lg font-bold mb-2">提升掌握能力</h3>
+          <p class="text-sm text-neutral-600 leading-relaxed">越了解一個議題，就越有機會真正參與其中，而不是在演算法與資訊洪流裡被動接收。</p>
+        </div>
+        <div class="border border-[#E4E4E7] bg-[#F4F4F5] p-6">
+          <div class="font-mono-num text-xs text-neutral-500 mb-2">STRATEGY 02</div>
+          <h3 class="text-lg font-bold mb-2">留下學習的痕跡</h3>
+          <p class="text-sm text-neutral-600 leading-relaxed">保留自己消化資訊的自主權，不要只是依賴 AI 產生答案，而應該建立自己的理解與判斷。</p>
+        </div>
+      </div>
+
+      <!-- 互動式「留痕行動小卡」產生器 -->
+      <div class="border border-[#111111] bg-white p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#E4E4E7] mb-6">
+          <h3 class="text-base font-bold">留痕行動小卡產生器</h3>
+          <span class="font-mono-num text-xs text-neutral-500">ACTION CARD GENERATOR</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- 左側輸入區 -->
+          <div class="space-y-5">
+            <div>
+              <label for="trace-topic" class="block text-xs font-bold mb-2">1. 輸入一個你想弄清楚的議題</label>
+              <input id="trace-topic" type="text" placeholder="例如：為什麼台北盆地容易有熱島效應？" value="地科資料結合 AI 進行空間預測的限制"
+                class="w-full px-3 py-2.5 text-sm border border-[#111111] bg-white focus:outline-none focus:ring-1 focus:ring-[#111111]">
+            </div>
+
+            <div>
+              <div class="text-xs font-bold mb-2">2. 勾選你要執行的 4 個留痕步驟</div>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <label class="flex items-center gap-2 p-2.5 border border-[#E4E4E7] bg-[#F4F4F5] cursor-pointer hover:border-[#111111]">
+                  <input type="checkbox" class="trace-step accent-[#111111]" value="找個議題" checked>
+                  <span>找個議題</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 border border-[#E4E4E7] bg-[#F4F4F5] cursor-pointer hover:border-[#111111]">
+                  <input type="checkbox" class="trace-step accent-[#111111]" value="深度對談" checked>
+                  <span>深度對談</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 border border-[#E4E4E7] bg-[#F4F4F5] cursor-pointer hover:border-[#111111]">
+                  <input type="checkbox" class="trace-step accent-[#111111]" value="動手實作" checked>
+                  <span>動手實作</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 border border-[#E4E4E7] bg-[#F4F4F5] cursor-pointer hover:border-[#111111]">
+                  <input type="checkbox" class="trace-step accent-[#111111]" value="記錄過程" checked>
+                  <span>記錄過程</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-bold mb-2">3. 選擇你要留下的輸出形式</div>
+              <div id="trace-formats" class="flex flex-wrap gap-2 text-xs">
+                <button type="button" data-format="一份簡報" class="format-btn px-3 py-1.5 border border-[#E4E4E7] bg-[#F4F4F5] hover:border-[#111111]">一份簡報</button>
+                <button type="button" data-format="一篇文章" class="format-btn px-3 py-1.5 border border-[#E4E4E7] bg-[#F4F4F5] hover:border-[#111111]">一篇文章</button>
+                <button type="button" data-format="一支影片" class="format-btn px-3 py-1.5 border border-[#E4E4E7] bg-[#F4F4F5] hover:border-[#111111]">一支影片</button>
+                <button type="button" data-format="一首音樂" class="format-btn px-3 py-1.5 border border-[#E4E4E7] bg-[#F4F4F5] hover:border-[#111111]">一首音樂</button>
+                <button type="button" data-format="一個網站" class="format-btn px-3 py-1.5 border border-[#111111] bg-[#111111] text-white">一個網站</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右側即時預覽卡片 -->
+          <div class="bg-[#F4F4F5] border border-[#E4E4E7] p-6 flex flex-col justify-between">
+            <div>
+              <div class="font-mono-num text-[11px] text-neutral-500 uppercase tracking-widest mb-3">Preview · 留痕行動小卡</div>
+              <pre id="trace-card-output" class="whitespace-pre-wrap font-mono-num text-xs sm:text-sm text-[#111111] leading-relaxed bg-white border border-[#E4E4E7] p-4"></pre>
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-3">
+              <span id="copy-status" class="text-xs text-neutral-500"></span>
+              <button type="button" id="copy-card-btn" class="px-4 py-2 bg-[#111111] text-white text-xs font-medium hover:bg-neutral-800 transition-colors">
+                複製行動小卡
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 課後心得與反思 (Reflections) -->
+    <section id="reflections" class="py-16 sm:py-24 scroll-mt-14">
+      <div class="mb-10">
+        <div class="font-mono-num text-xs text-neutral-500 tracking-widest uppercase mb-2">REFLECTIONS</div>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">課後心得與反思</h2>
+        <p class="text-sm sm:text-base text-neutral-600 mt-2">從三個不同視角，重新整理這場演講帶來的觀察與收穫。</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <article class="border border-[#E4E4E7] bg-[#F4F4F5] p-6 flex flex-col justify-between">
+          <div>
+            <div class="font-mono-num text-xs text-neutral-500 mb-2">VIEWPOINT A</div>
+            <h3 class="text-base font-bold mb-3">AI 與生活觀察</h3>
+            <p class="text-sm text-neutral-700 leading-relaxed">
+              從 Threads 演算法推播與 AI 合成資訊的日常現象可以看到，資訊焦慮與社會分化就發生在身邊。AI 不只改變了工作型態，更直接走入每個人的日常生活。
+            </p>
+          </div>
+          <div class="mt-6 pt-3 border-t border-[#E4E4E7] text-xs font-mono-num text-neutral-500">演算法 · 資訊焦慮 · 思辨力</div>
+        </article>
+
+        <article class="border border-[#E4E4E7] bg-[#F4F4F5] p-6 flex flex-col justify-between">
+          <div>
+            <div class="font-mono-num text-xs text-neutral-500 mb-2">VIEWPOINT B</div>
+            <h3 class="text-base font-bold mb-3">跨界與修課迷惘</h3>
+            <p class="text-sm text-neutral-700 leading-relaxed">
+              原來「什麼都碰一點」不是沒有專長，而是還沒把點連成線。能夠把實體世界的物理規律與時空變化串聯起來，正是地科人獨一無二的專業優勢。
+            </p>
+          </div>
+          <div class="mt-6 pt-3 border-t border-[#E4E4E7] text-xs font-mono-num text-neutral-500">共通能力 · 時空資料 · 跨域連結</div>
+        </article>
+
+        <article class="border border-[#E4E4E7] bg-[#F4F4F5] p-6 flex flex-col justify-between">
+          <div>
+            <div class="font-mono-num text-xs text-neutral-500 mb-2">VIEWPOINT C</div>
+            <h3 class="text-base font-bold mb-3">職涯邊界與行動</h3>
+            <p class="text-sm text-neutral-700 leading-relaxed">
+              打破單一路徑的想像。與其一直在原地焦慮未來的出路，不如先挑一個有興趣的問題動手實作並留下痕跡——因為未來，是走過之後才慢慢長出來的。
+            </p>
+          </div>
+          <div class="mt-6 pt-3 border-t border-[#E4E4E7] text-xs font-mono-num text-neutral-500">動手實作 · 留下痕跡 · 主動探索</div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 簡潔頁尾（無參考資料、無外部連結） -->
+  <footer class="border-t border-[#E4E4E7] bg-[#F4F4F5] py-8 mt-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+      <p class="font-mono-num text-xs sm:text-sm tracking-wider text-[#111111]">
+        OFF THE MAP · 走一條沒被定義的路｜2026.11.25
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // 1. 01 軌跡：三階段互動頁籤資料與切換
+    const trackData = {
+      academic: {
+        title: "學術研究期",
+        orgs: "中正地環系 · 中央太遙中心 · 氣象署地震測報中心",
+        work: "即時資料傳輸、地表變形分析、地震前兆研究與觀測資料產出。",
+        question: "「這個自然現象為什麼發生？數據能支持我的假設嗎？」",
+        daily: "寫論文、跑實驗、處理觀測數據、驗證物理機制與統計顯著性。",
+        value: "可重現、可解釋（追求數據可信度與理論嚴謹）"
+      },
+      gov: {
+        title: "政府專案期",
+        orgs: "興創知能",
+        work: "將研究成果延伸至公共工程與政府專案，包含資訊系統開發、模型設計與解決方案落地。",
+        question: "「這個系統怎麼如期交付？規格與法規都有符合嗎？」",
+        daily: "跨單位溝通、寫計畫書與建議書、系統開發、控管時程與驗收指標。",
+        value: "交付、驗收、合規（確保穩定運作與符合公共規範）"
+      },
+      biz: {
+        title: "商業應用期",
+        orgs: "和雲行動服務 iRent · 永聯物流開發 ALP",
+        work: "將空間資訊、數據分析與模型能力應用於共享運具與智慧物流營運場景。",
+        question: "「這項優化能幫公司省多少成本，或是增加多少營收？」",
+        daily: "路徑優化、行為分析、商業指標追蹤、快速迭代可行方案。",
+        value: "省成本、增營收（追求商業可行性與實質營運效益）"
+      }
+    };
+
+    const trackPanel = document.getElementById("track-panel");
+    const trackTabs = document.querySelectorAll(".track-tab");
+
+    function renderTrack(key) {
+      const d = trackData[key];
+      trackPanel.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-4 border-b border-[#E4E4E7] mb-5">
+          <h3 class="text-xl font-bold">${d.title}</h3>
+          <span class="font-mono-num text-xs text-neutral-600">${d.orgs}</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm">
+          <div>
+            <div class="font-mono-num text-[11px] text-neutral-500 uppercase mb-1">工作內容</div>
+            <p class="text-neutral-800 leading-relaxed">${d.work}</p>
+          </div>
+          <div>
+            <div class="font-mono-num text-[11px] text-neutral-500 uppercase mb-1">核心提問</div>
+            <p class="font-medium text-[#111111] leading-relaxed">${d.question}</p>
+          </div>
+          <div>
+            <div class="font-mono-num text-[11px] text-neutral-500 uppercase mb-1">日常樣貌</div>
+            <p class="text-neutral-800 leading-relaxed">${d.daily}</p>
+          </div>
+          <div>
+            <div class="font-mono-num text-[11px] text-neutral-500 uppercase mb-1">價值期待</div>
+            <p class="inline-block px-2.5 py-1 bg-white border border-[#111111] font-medium text-xs mt-0.5">${d.value}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    trackTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        trackTabs.forEach(t => {
+          t.classList.remove("bg-[#111111]", "text-white", "border-[#111111]");
+          t.classList.add("bg-[#F4F4F5]", "text-[#111111]", "border-[#E4E4E7]");
+        });
+        tab.classList.remove("bg-[#F4F4F5]", "text-[#111111]", "border-[#E4E4E7]");
+        tab.classList.add("bg-[#111111]", "text-white", "border-[#111111]");
+        renderTrack(tab.dataset.track);
+      });
+    });
+    renderTrack("academic");
+
+    // 2. 02 定位：19 門互動式修課地圖
+    const courseCategories = [
+      {
+        name: "地球科學 (6)",
+        items: ["地質學", "氣象學", "衛星遙測學", "地震學", "氣候學", "海洋學"]
+      },
+      {
+        name: "共同核心 (6)",
+        items: ["普物普化", "全球環境變遷", "地理資訊系統", "資料處理分析", "基礎生態學", "環境影響評估"]
+      },
+      {
+        name: "生命科學 (7)",
+        items: ["生命科學", "生物化學", "脊椎動物學", "植物生理學", "海洋生物學", "分子生物學", "動物行為學"]
+      }
+    ];
+
+    const courseGrid = document.getElementById("course-grid");
+    const courseCountEl = document.getElementById("course-count");
+    const selectedCourses = new Set();
+
+    function renderCourses() {
+      courseGrid.innerHTML = courseCategories.map(cat => `
+        <div>
+          <h4 class="font-mono-num text-xs font-bold text-neutral-500 mb-3 uppercase">${cat.name}</h4>
+          <div class="flex flex-wrap gap-2">
+            ${cat.items.map(name => `
+              <button type="button" data-course="${name}"
+                class="course-btn px-3 py-1.5 text-xs border transition-colors ${
+                  selectedCourses.has(name)
+                    ? "bg-[#111111] text-white border-[#111111]"
+                    : "bg-white text-[#111111] border-[#E4E4E7] hover:border-[#111111]"
+                }">
+                ${name}
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      courseGrid.querySelectorAll(".course-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const name = btn.dataset.course;
+          if (selectedCourses.has(name)) selectedCourses.delete(name);
+          else selectedCourses.add(name);
+          courseCountEl.textContent = selectedCourses.size;
+          renderCourses();
+        });
+      });
+    }
+
+    document.getElementById("course-reset").addEventListener("click", () => {
+      selectedCourses.clear();
+      courseCountEl.textContent = 0;
+      renderCourses();
+    });
+    renderCourses();
+
+    // 跨產業關鍵字篩選器
+    const industries = [
+      { cat: "環境與國土", title: "災害風險評估 / 碳盤查", desc: "氣候變遷調適、ESG 空間數據治理" },
+      { cat: "環境與國土", title: "環境監測與生態調查", desc: "空品、水文、遙測地貌變遷偵測" },
+      { cat: "工程與顧問", title: "大地工程 / 工程顧問", desc: "地質鑽探資料判釋、環評空間分析" },
+      { cat: "工程與顧問", title: "綠能開發（風電／光電）", desc: "海域與地形選址、微氣候評估" },
+      { cat: "政府與國營", title: "國土規劃與氣象水利單位", desc: "圖資建置、防災預警系統、政策研究" },
+      { cat: "政府與國營", title: "國營事業與公部門專案", desc: "基礎建設監測、空間資料庫維運" },
+      { cat: "資料與軟體", title: "資料科學家 / 資料分析師", desc: "時序預測、異常偵測、數據治理" },
+      { cat: "資料與軟體", title: "GIS 開發與空間資料工程", desc: "圖台系統、地理編碼、路網演算法" },
+      { cat: "生活與服務", title: "智慧物流與供應鏈優化", desc: "路徑規劃、倉儲選址、車隊排程" },
+      { cat: "生活與服務", title: "共享運具與零售選址", desc: "人流熱區分析、行為分析、商圈預測" }
+    ];
+    const filterCats = ["全部", "環境與國土", "工程與顧問", "政府與國營", "資料與軟體", "生活與服務"];
+    let activeCat = "全部";
+
+    const filterContainer = document.getElementById("industry-filters");
+    const industryList = document.getElementById("industry-list");
+
+    function renderIndustries() {
+      filterContainer.innerHTML = filterCats.map(cat => `
+        <button type="button" data-cat="${cat}" class="ind-filter px-3 py-1.5 text-xs font-medium border transition-colors ${
+          activeCat === cat
+            ? "bg-[#111111] text-white border-[#111111]"
+            : "bg-white text-[#111111] border-[#E4E4E7] hover:border-[#111111]"
+        }">${cat}</button>
+      `).join("");
+
+      const filtered = activeCat === "全部" ? industries : industries.filter(i => i.cat === activeCat);
+      industryList.innerHTML = filtered.map(item => `
+        <div class="border border-[#E4E4E7] bg-white p-4">
+          <div class="font-mono-num text-[10px] text-neutral-500 mb-1">${item.cat}</div>
+          <div class="text-sm font-bold">${item.title}</div>
+          <p class="text-xs text-neutral-600 mt-1">${item.desc}</p>
+        </div>
+      `).join("");
+
+      filterContainer.querySelectorAll(".ind-filter").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.cat;
+          renderIndustries();
+        });
+      });
+    }
+    renderIndustries();
+
+    // 3. 03 導航：6筆地址對應5個點位互動檢查
+    let mapChecked = false;
+    document.getElementById("check-map-btn").addEventListener("click", () => {
+      mapChecked = !mapChecked;
+      const ring = document.getElementById("overlap-ring");
+      const label = document.getElementById("overlap-label");
+      const feedback = document.getElementById("map-feedback");
+      if (mapChecked) {
+        ring.setAttribute("opacity", "1");
+        label.textContent = "P3 · C店 & F店（重疊）";
+        feedback.innerHTML = "<strong>發現異常：</strong>C 店與 F 店轉出的經緯度完全相同，兩筆資料在地圖上重疊成同一個點（同一地址或地理編碼模糊匹配所致）。若沒有人工檢核，後續配送距離與統計分析將全部失真。";
+      } else {
+        ring.setAttribute("opacity", "0");
+        label.textContent = "P3 · C店";
+        feedback.textContent = "程式執行沒有報錯，地圖也成功繪製出來了。請點擊上方「點擊檢查異常原因」，驗證產出結果是否真的正確。";
+      }
+    });
+
+    // AI 放大倍率滑桿
+    const aiSlider = document.getElementById("ai-slider");
+    const aiLabel = document.getElementById("ai-multiplier-label");
+    const blindspotVal = document.getElementById("blindspot-val");
+    const efficiencyVal = document.getElementById("efficiency-val");
+    const blindspotBar = document.getElementById("blindspot-bar");
+    const efficiencyBar = document.getElementById("efficiency-bar");
+
+    aiSlider.addEventListener("input", () => {
+      const m = Number(aiSlider.value);
+      const pct = m * 20;
+      aiLabel.textContent = `${m}×`;
+      blindspotVal.textContent = `風險 ${pct}%`;
+      efficiencyVal.textContent = `效能 ${pct}%`;
+      blindspotBar.style.width = `${pct}%`;
+      efficiencyBar.style.width = `${pct}%`;
+    });
+
+    // 4. 04 留痕：行動小卡產生器
+    const topicInput = document.getElementById("trace-topic");
+    const stepChecks = document.querySelectorAll(".trace-step");
+    const formatBtns = document.querySelectorAll(".format-btn");
+    const cardOutput = document.getElementById("trace-card-output");
+    const copyStatus = document.getElementById("copy-status");
+    let selectedFormat = "一個網站";
+
+    function updateTraceCard() {
+      const topic = topicInput.value.trim() || "（尚未填寫議題）";
+      const steps = Array.from(stepChecks).filter(c => c.checked).map(c => `[x] ${c.value}`);
+      const stepText = steps.length ? steps.join("\n") : "[ ] 請至少勾選一個步驟";
+      cardOutput.textContent =
+`# 留痕行動小卡｜OFF THE MAP
+------------------------------
+探索議題：${topic}
+輸出形式：${selectedFormat}
+
+執行步驟：
+${stepText}
+
+核心提醒：
+保留資訊消化的自主權，走過之後路才會長出來。`;
+    }
+
+    topicInput.addEventListener("input", updateTraceCard);
+    stepChecks.forEach(c => c.addEventListener("change", updateTraceCard));
+    formatBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedFormat = btn.dataset.format;
+        formatBtns.forEach(b => {
+          b.classList.remove("bg-[#111111]", "text-white", "border-[#111111]");
+          b.classList.add("bg-[#F4F4F5]", "text-[#111111]", "border-[#E4E4E7]");
+        });
+        btn.classList.remove("bg-[#F4F4F5]", "text-[#111111]", "border-[#E4E4E7]");
+        btn.classList.add("bg-[#111111]", "text-white", "border-[#111111]");
+        updateTraceCard();
+      });
+    });
+
+    document.getElementById("copy-card-btn").addEventListener("click", () => {
+      const textArea = document.createElement("textarea");
+      textArea.value = cardOutput.textContent;
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand("copy");
+        copyStatus.textContent = "已複製到剪貼簿";
+      } catch (err) {
+        copyStatus.textContent = "複製失敗，請手動選取";
+      }
+      document.body.removeChild(textArea);
+      setTimeout(() => { copyStatus.textContent = ""; }, 2500);
+    });
+
+    updateTraceCard();
+  </script>
+</body>
+</html>
